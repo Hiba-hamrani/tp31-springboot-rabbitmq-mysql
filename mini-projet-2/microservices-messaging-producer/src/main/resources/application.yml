@@ -1,0 +1,18 @@
+app:
+  message: message successfully sent
+
+spring:
+  application:
+    name: microservices-messaging-producer
+  rabbitmq:
+    host: localhost
+    username: guest
+    password: guest
+    # Port AMQP. 15672 = interface web : ne pas l'utiliser ici.
+    port: 5672
+    exchange: user.exchange
+    queue: user.queue
+    routingkey: user.routingkey
+
+server:
+  port: 8081

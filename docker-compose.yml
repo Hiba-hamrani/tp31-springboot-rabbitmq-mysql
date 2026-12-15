@@ -1,0 +1,18 @@
+# RabbitMQ avec l'interface de management (meme configuration que le TP 29)
+# Lancer :  docker compose up -d
+# UI     :  http://localhost:15672  (guest / guest)
+services:
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"     # AMQP (utilise par les microservices)
+      - "15672:15672"   # interface web Management
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+volumes:
+  rabbitmq_data:

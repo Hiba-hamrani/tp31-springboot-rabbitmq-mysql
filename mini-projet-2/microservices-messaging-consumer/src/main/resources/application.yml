@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: microservices-messaging-consumer
+  rabbitmq:
+    host: localhost
+    username: guest
+    password: guest
+    port: 5672
+    exchange: user.exchange
+    queue: user.queue
+    routingkey: user.routingkey
+    # Ajout : si l'enregistrement echoue (MySQL arrete...), 3 essais puis le message
+    # est rejete, au lieu d'etre remis en queue en boucle infinie.
+    listener:
+      simple:
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 1000ms
+
+  datasource:
+    # createDatabaseIfNotExist=true : la base testdb est creee automatiquement si absente
+    url: jdbc:mysql://localhost:3306/testdb?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    # XAMPP fournit MariaDB (et non MySQL 8) : dialecte adapte, supprime l'avertissement HHH000511
+    database-platform: org.hibernate.dialect.MariaDBDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+
+server:
+  # 8080 etait deja occupe sur le poste : port libre choisi (l'enonce autorise un port quelconque)
+  port: 8090

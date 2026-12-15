@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "TP 31 - Spring Boot RabbitMQ (JSON + MySQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Mini-projet 1 - POST /publish (Producer 8123)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"je suis Hibatalah de l'EMSI\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8123/publish",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8123",
+          "path": ["publish"]
+        }
+      }
+    },
+    {
+      "name": "2. Mini-projet 2 - POST /api/produce (user 1)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"1\",\n  \"userName\": \"hibatalah\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/produce",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "produce"]
+        }
+      }
+    },
+    {
+      "name": "3. Mini-projet 2 - POST /api/produce (user 2)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"2\",\n  \"userName\": \"sara\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/produce",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "produce"]
+        }
+      }
+    },
+    {
+      "name": "4. Mini-projet 2 - POST /api/produce (user 3)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": \"3\",\n  \"userName\": \"youssef\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8081/api/produce",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8081",
+          "path": ["api", "produce"]
+        }
+      }
+    },
+    {
+      "name": "5. Mini-projet 2 - GET /api/users (Consumer 8090, verification)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8090/api/users",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8090",
+          "path": ["api", "users"]
+        }
+      }
+    }
+  ]
+}
